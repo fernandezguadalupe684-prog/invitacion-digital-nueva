@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación - Evento</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Montserrat&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: #fdfdfd;
+  text-align: center;
+}
+
+.hero {
+  padding: 60px 20px;
+  background: #000;
+  color: white;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+}
+
+.section {
+  padding: 40px 20px;
+}
+
+.countdown {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  max-width: 250px;
+  margin: 10px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>Mis 15 - María</h1>
+  <p>20 de diciembre 2026</p>
+</div>
+
+<div class="section">
+  <h2>Cuenta regresiva</h2>
+  <div id="countdown" class="countdown"></div>
+</div>
+
+<div class="section">
+  <h2>Ubicación</h2>
+  <iframe src="https://www.google.com/maps?q=-32.8908,-68.8272&output=embed" width="100%" height="300"></iframe>
+</div>
+
+<div class="section gallery">
+  <h2>Galería</h2>
+  <img src="https://via.placeholder.com/250">
+  <img src="https://via.placeholder.com/250">
+</div>
+
+<div class="section">
+  <h2>Confirmar asistencia</h2>
+  <a href="https://forms.gle/TUFORM"><button>Confirmar</button></a>
+</div>
+
+<div class="section">
+  <h2>Música</h2>
+  <a href="https://open.spotify.com"><button>Escuchar Playlist</button></a>
+</div>
+
+<div class="section">
+  <h2>Regalos</h2>
+  <p>Alias: maria.15</p>
+</div>
+
+<div class="section">
+  <h2>Álbum compartido</h2>
+  <a href="https://photos.google.com"><button>Ver fotos</button></a>
+</div>
+
+<script>
+const countdown = document.getElementById("countdown");
+const eventDate = new Date("Dec 20, 2026 00:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = eventDate - now;
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  countdown.innerHTML = days + " días";
+}, 1000);
+</script>
+
+</body>
+</html>
